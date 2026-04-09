@@ -1,0 +1,41 @@
+return {}
+
+-- return {
+--   "mfussenegger/nvim-lint",
+--   opts = {
+--     linters = {
+--       gradle_kotlin = {
+--         cmd = "bash",
+--         args = { "-c", "./gradlew :app:compileDebugKotlin --quiet 2>&1" },
+--         stdin = false,
+--         stream = "stdout",
+--         ignore_exitcode = true,
+--         parser = function(output, bufnr)
+--           local diags = {}
+--           -- e: /path/file.kt: (10, 5): message
+--           for type, file, line, col, msg in output:gmatch("([ew]): (.+): %((%d+), (%d+)%): (.+)") do
+--             local buffile = vim.api.nvim_buf_get_name(bufnr)
+--             if buffile:find(file, 1, true) then
+--               table.insert(diags, {
+--                 lnum = tonumber(line) - 1,
+--                 col = tonumber(col) - 1,
+--                 message = msg,
+--                 severity = type == "e" and vim.diagnostic.severity.ERROR or vim.diagnostic.severity.WARN,
+--               })
+--             end
+--           end
+--           return diags
+--         end,
+--       },
+--     },
+--   },
+--   keys = {
+--     {
+--       "<leader>cl",
+--       function()
+--         require("lint").try_lint("gradle_kotlin")
+--       end,
+--       desc = "Lint (Gradle)",
+--     },
+--   },
+-- }
